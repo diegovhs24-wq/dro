@@ -7,7 +7,7 @@ import {GROTE_RENOVATIE, SPECIALISTISCH} from "@/lib/conversionRoutes";
 import {getPremiumData, weeksRange} from "@/lib/premiumData";
 import {projectCategory, projectCover} from "@/lib/projectCategories";
 import {BUSINESS} from "@/lib/seo/business";
-import {HOME_DESCRIPTION, HOME_FAQ, HOME_TITLE} from "@/components/premium/homeContent";
+import {HOME_DESCRIPTION, HOME_FAQ, HOME_LOCAL_AREAS, HOME_LOCAL_INTRO, HOME_LOCAL_SERVICES, HOME_TITLE} from "@/components/premium/homeContent";
 
 export {HOME_DESCRIPTION, HOME_FAQ, HOME_TITLE} from "@/components/premium/homeContent";
 
@@ -21,6 +21,7 @@ export default async function HomePage() {
   const hero = big.find((p) => p.caseStudy) || big.find((p) => p.slug === "fuutlaan-leidschendam") || big[0] || withImage[0];
   const showcase = big.filter((p) => p.slug !== hero?.slug).slice(0, 3);
   const bigWeeks = weeksRange(projects.filter((p) => projectCategory(p) === "groot"));
+  const denHaag = projects.filter((p) => /den haag/i.test(p.location || "")).slice(0, 8);
 
   return (
     <div className="pr">
@@ -111,6 +112,8 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <LocalSection projects={denHaag} />
+
         <MaterialAdvice />
         <div className="pr-kalk">
           <AssuranceTable
@@ -178,5 +181,61 @@ function RoutePanel({
         </Link>
       </div>
     </div>
+  );
+}
+
+// Lokale relevantie voor "aannemer den haag": echte projecten in de stad en
+// beschrijvende links naar diensten en de regio.
+function LocalSection({projects}: {projects: Array<{slug: string; title: string; type?: string; duration?: string}>}) {
+  return (
+    <section aria-labelledby="den-haag" className="pr-section">
+      <div className="section-shell">
+        <h2 className="pr-h2 max-w-[22ch]" id="den-haag">
+          Aannemer in Den Haag en omgeving
+        </h2>
+        <p className="mt-5 max-w-[62ch] pr-muted">{HOME_LOCAL_INTRO}</p>
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+          {projects.length > 0 && (
+            <div>
+              <h3 className="pr-h3 text-[1.2rem]">Projecten in Den Haag</h3>
+              <ul className="mt-4 grid gap-2 text-[16px]">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link className="pr-link" href={`/projecten/${p.slug}`}>
+                      {p.title.replace(/, Den Haag$/i, "")}
+                    </Link>
+                    {p.type ? <span className="pr-muted"> · {p.type}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <h3 className="pr-h3 text-[1.2rem]">Wat we in Den Haag doen</h3>
+            <ul className="mt-4 grid gap-2 text-[16px]">
+              {HOME_LOCAL_SERVICES.map((s) => (
+                <li key={s.href}>
+                  <Link className="pr-link" href={s.href}>
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="pr-h3 text-[1.2rem]">In de regio</h3>
+            <ul className="mt-4 grid gap-2 text-[16px]">
+              {HOME_LOCAL_AREAS.map((a) => (
+                <li key={a.href}>
+                  <Link className="pr-link" href={a.href}>
+                    {a.label === "Den Haag" ? "Renoveren in Den Haag" : `Aannemer ${a.label}`}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
