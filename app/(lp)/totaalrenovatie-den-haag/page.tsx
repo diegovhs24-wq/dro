@@ -188,7 +188,7 @@ function pickVariant(value: string | string[] | undefined): Variant {
 // Typografie: koppen breed (font-stretch) en stevig, tekst normaal.
 // Rekenvoorbeeld van een betalingsschema per fase bij een gemiddelde
 // totaalrenovatie. Alleen een voorbeeld: het echte schema verschilt per project
-// en staat vooraf in de offerte (besluit 22-10-2026, keuze B; AV art. 8.1).
+// en staat vooraf in de offerte (besluit 22-10-2026, keuze B; AV 2027 art. 5.1).
 const EXAMPLE_TOTAL = 120000
 const EXAMPLE_WEEKS = 13
 const EXAMPLE_PHASES = [

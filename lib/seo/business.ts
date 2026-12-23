@@ -74,7 +74,7 @@ export const BUSINESS = {
 
   // Betaalvoorwaarden (besluit Therab 22-10-2026, keuze B): geen absolute
   // belofte over wat er bij ondertekening of vooraf betaald wordt. Het schema
-  // staat per project in de offerte (AV art. 8.1). Zie PAYMENT_TERMS hieronder.
+  // staat per project in de offerte (AV 2027 art. 5.1). Zie PAYMENT_TERMS hieronder.
   paymentTerms:
     "Voor aanvang van de werkzaamheden leggen wij het betalingsschema vast in de offerte. Betalingen worden gekoppeld aan de afgesproken projectfasen. Eventuele startbetalingen en afwijkende afspraken worden vooraf schriftelijk vastgelegd.",
 
