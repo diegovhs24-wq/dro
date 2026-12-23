@@ -58,6 +58,7 @@ const STATIC_PATHS = [
   {path: "/werkwijze", priority: 0.8, changeFrequency: "monthly" as const},
   {path: "/zakelijk", priority: 0.8, changeFrequency: "monthly" as const},
   {path: "/contact", priority: 0.8, changeFrequency: "monthly" as const},
+  {path: "/algemene-voorwaarden", priority: 0.3, changeFrequency: "yearly" as const},
 ];
 
 export type SitemapUrl = {

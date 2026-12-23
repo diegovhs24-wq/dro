@@ -35,7 +35,7 @@ const LOCATION_FAQ_TEMPLATE = (cityName: string, neighborhoods: string[] = []) =
   },
   {
     question: "Zijn jullie verzekerd en gecertificeerd?",
-    answer: "DRO Renovaties is VCA-gecertificeerd en heeft een CAR-verzekering en een bedrijfsaansprakelijkheidsverzekering. Wat in een concreet geval gedekt is, hangt af van de polis en de algemene voorwaarden. Op ons eigen werk geldt 12 maanden garantie na oplevering; uw wettelijke rechten als consument blijven altijd gelden.",
+    answer: "DRO Renovaties is VCA-gecertificeerd en heeft een CAR-verzekering en een bedrijfsaansprakelijkheidsverzekering. Wat in een concreet geval gedekt is, hangt af van de polis en de algemene voorwaarden. Na oplevering geldt een onderhoudstermijn van 3 maanden en langere garantie per onderdeel staat in de offerte; uw wettelijke rechten als consument blijven altijd gelden.",
   },
 ];
 

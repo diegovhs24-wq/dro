@@ -135,13 +135,13 @@ test("zes zekerheden: alle onderwerpen, zonder onbevestigde claims", () => {
   assert.match(text, /vast meetmoment/);
   assert.ok(!/24 uur/.test(text), "geen 24-uursbelofte");
   // Garantie en meerwerk zoals in de gepubliceerde algemene voorwaarden.
-  assert.match(text, /12 maanden garantie/);
-  assert.match(text, /nacalculatie/);
+  assert.match(text, /onderhoudstermijn van 3 maanden/);
+  assert.match(text, /schriftelijke opdracht/);
   // Betalen volgens keuze B: schema vooraf in de offerte, geen absolute belofte.
   assert.match(text, /betalingsschema vast in de offerte/);
   // Garantie: contractueel, fabrieksgarantie en wettelijke rechten apart benoemd;
   // verzekering nooit als volledige dekking.
-  assert.match(text, /fabrikant of leverancier/);
+  assert.match(text, /fabrieksgarantie/);
   assert.match(text, /wettelijke rechten/);
   assert.match(text, /hangt af van de polis/);
 });

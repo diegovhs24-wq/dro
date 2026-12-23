@@ -84,7 +84,7 @@ const PAYMENT_FAQ: RouteFaq = {
   a: "Voor aanvang van de werkzaamheden leggen wij het betalingsschema vast in de offerte. Betalingen worden gekoppeld aan de afgesproken projectfasen. Eventuele startbetalingen en afwijkende afspraken worden vooraf schriftelijk vastgelegd. Het aantal fases en de bedragen kent u dus voordat u tekent.",
 };
 
-const INSURANCE_TEXT = "DRO heeft een CAR-verzekering en een bedrijfsaansprakelijkheidsverzekering. Wat in een concreet geval gedekt is, hangt af van de polis en artikel 13 van de algemene voorwaarden.";
+const INSURANCE_TEXT = "DRO heeft een CAR-verzekering en een bedrijfsaansprakelijkheidsverzekering. Wat in een concreet geval gedekt is, hangt af van de polis en artikel 14 van de algemene voorwaarden.";
 
 export const ROUTE_TRUST = {
   insurance: INSURANCE_TEXT,
